@@ -1,30 +1,3 @@
-
-name: Order Management CI
-
-# When should this workflow run?
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  build:
-    name: Build Application
-    runs-on: ubuntu-latest
-
-    steps:
-      # Step 1: Get our source code
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      # Step 2: Validate Compose configuration
-      - name: Validate Docker Compose
-        run: docker compose config -q
-
-      # Step 3: Build both Docker images
-      - name: Build Docker images
-        run: docker compose build
 name: Order Management CI
 
 on:
