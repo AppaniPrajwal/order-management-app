@@ -1,0 +1,22 @@
+
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: order-backend:1.0
+    container_name: order-backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: order-frontend:1.0
+    container_name: order-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
