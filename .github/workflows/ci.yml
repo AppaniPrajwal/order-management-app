@@ -25,3 +25,34 @@ jobs:
       # Step 3: Build both Docker images
       - name: Build Docker images
         run: docker compose build
+name: Order Management CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Test and Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: uv sync --frozen --no-install-project
+
+      - name: Run backend tests
+        run: uv run pytest -v
+
+      - name: Validate Docker Compose
+        run: docker compose config -q
+
+      - name: Build Docker images
+        run: docker compose build
